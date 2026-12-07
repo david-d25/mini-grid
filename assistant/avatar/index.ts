@@ -4,17 +4,14 @@
 
 import type { AvatarModule } from '../../contracts/modules';
 import type { MascotState } from '../../contracts/assistant';
-import { C, INK, OUTLINE_PX, PAPER, shade } from '../../contracts/theme';
+import { C, INK, OUTLINE_PX, PAPER } from '../../contracts/theme';
 
 const LW = 120, LH = 140;
 const BX = 60, BY0 = 78; // body centre
-const W = 46, H = 80, D = 15; // body width, height, depth
+const W = 54, H = 82, D = 20; // body width, height, depth
 const ARM = 30; // full arm length (two links of 15)
 const TAU = Math.PI * 2;
-const SIDE = shade(PAPER, 0.16);
 const SCREEN = C.grassLight;
-const SCREEN_EDGE = shade(C.grassLight, 0.22);
-const KEYS = shade(PAPER, 0.1);
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const damp = (cur: number, target: number, lambda: number, dt: number) => cur + (target - cur) * (1 - Math.exp(-lambda * dt));
@@ -42,8 +39,7 @@ function drawArm(ctx: CanvasRenderingContext2D, sx: number, sy: number, hx: numb
   ctx.beginPath();
   ctx.moveTo(sx, sy);
   ctx.quadraticCurveTo(elbowX, elbowY, ex, ey);
-  ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.lineWidth = 2; ctx.strokeStyle = PAPER; ctx.stroke();
+  ctx.lineWidth = 2.4; ctx.strokeStyle = INK; ctx.stroke();
   ctx.beginPath();
   ctx.arc(ex, ey, 4.6, 0, TAU);
   ctx.fillStyle = PAPER; ctx.fill();
@@ -192,68 +188,66 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
     // antenna
     const ballX = ax + antX, ballY = ay - 27 + antY;
     g.beginPath(); g.moveTo(ax, ay + 1); g.quadraticCurveTo(ax + antX * 0.15, ay - 14, ballX, ballY);
-    g.lineWidth = 3.6; g.strokeStyle = INK; g.stroke();
-    g.lineWidth = 1.3; g.strokeStyle = PAPER; g.stroke();
+    g.lineWidth = 2.2; g.strokeStyle = INK; g.stroke();
     g.beginPath(); g.arc(ballX, ballY, 4.6, 0, TAU); g.fillStyle = C.power; g.fill(); g.lineWidth = OUTLINE_PX; g.strokeStyle = INK; g.stroke();
 
-    // body: side face then front face
+    // body: side face (solid ink band) then front face
     g.lineWidth = OUTLINE_PX; g.strokeStyle = INK;
     if (sw > 0.5) {
       const nx = sideLeft ? fx0 : fx0 + fw, fxs = sideLeft ? left : left + total;
-      const sk = 5 * Math.abs(Math.sin(yaw));
+      const sk = 6 * Math.abs(Math.sin(yaw));
       g.beginPath();
-      g.moveTo(nx, top + 8); g.lineTo(fxs, top + 8 - sk * 1.2); g.lineTo(fxs, bot - 8 - sk * 1.2); g.lineTo(nx, bot - 8);
+      g.moveTo(nx, top + 6); g.lineTo(fxs, top + 6 - sk); g.lineTo(fxs, bot - 6 - sk); g.lineTo(nx, bot - 6);
       g.closePath();
-      g.fillStyle = SIDE; g.fill(); g.stroke();
+      g.fillStyle = INK; g.fill(); g.stroke();
     }
-    g.beginPath(); g.roundRect(fx0, top, fw, H, Math.min(11, fw / 2)); g.fillStyle = PAPER; g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(fx0, top, fw, H, Math.min(13, fw / 2)); g.fillStyle = PAPER; g.fill(); g.stroke();
 
     // front features (squeezed horizontally by cos yaw)
     g.save();
     g.translate(fcx, by); g.scale(fw / W, 1);
     g.lineWidth = OUTLINE_PX;
-    // screen
-    g.beginPath(); g.roundRect(-19, -34, 38, 30, 5); g.fillStyle = SCREEN; g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(-16, -31.5); g.lineTo(16, -31.5); g.lineWidth = 1.2; g.strokeStyle = SCREEN_EDGE; g.stroke();
-    g.strokeStyle = INK; g.lineWidth = OUTLINE_PX;
+    // screen: thick ink bezel, pale green glass, gloss streak
+    g.beginPath(); g.roundRect(-23, -37, 46, 38, 8); g.fillStyle = INK; g.fill();
+    g.beginPath(); g.roundRect(-19.5, -33.5, 39, 31, 4.5); g.fillStyle = SCREEN; g.fill();
+    g.save();
+    g.beginPath(); g.roundRect(-19.5, -33.5, 39, 31, 4.5); g.clip();
+    g.globalAlpha = 0.65; g.fillStyle = PAPER;
+    g.beginPath(); g.moveTo(-19.5, -33.5); g.lineTo(-6, -33.5); g.lineTo(-19.5, -17); g.closePath(); g.fill();
+    g.globalAlpha = 1;
+    g.restore();
+    g.strokeStyle = INK;
     // eyes
     const lid = moodAmtSmug * 0.5;
     for (let i = 0; i < 2; i++) {
-      const ex = (i === 0 ? -8 : 8) + eX + yaw * 2, ey = -20 + eY;
-      let ry = 4.6 * (1 - blink * 0.92);
-      if (thinkAmt > 0 && i === 1) ry = Math.max(0.9, ry * (1 - 0.7 * thinkAmt));
-      g.beginPath(); g.ellipse(ex, ey, 3.1, ry, 0, 0, TAU); g.fillStyle = INK; g.fill();
+      const ex = (i === 0 ? -8 : 8) + eX + yaw * 2, ey = -19 + eY;
+      let ry = 5.8 * (1 - blink * 0.92);
+      if (thinkAmt > 0 && i === 1) ry = Math.max(1, ry * (1 - 0.7 * thinkAmt));
+      g.beginPath(); g.ellipse(ex, ey, 3.4, ry, 0, 0, TAU); g.fillStyle = INK; g.fill();
+      if (blink < 0.4) { g.beginPath(); g.arc(ex - 1, ey - ry * 0.45, 1.2, 0, TAU); g.fillStyle = PAPER; g.fill(); }
       if (lid > 0.02) {
         const yCut = ey - ry + 2 * ry * lid;
         g.fillStyle = SCREEN;
-        g.fillRect(ex - 4.5, ey - ry - 2, 9, yCut - (ey - ry - 2));
-        g.beginPath(); g.moveTo(ex - 4.2, yCut); g.lineTo(ex + 4.2, yCut); g.lineWidth = 1.8; g.stroke();
+        g.fillRect(ex - 5, ey - ry - 2, 10, yCut - (ey - ry - 2));
+        g.beginPath(); g.moveTo(ex - 4.6, yCut); g.lineTo(ex + 4.6, yCut); g.lineWidth = 1.8; g.stroke();
       }
     }
+    g.lineWidth = 1.9; g.lineCap = 'round';
+    g.beginPath();
+    if (moodAmtWorried > 0.5) {
+      g.moveTo(-6, -8.5); g.quadraticCurveTo(-3, -11, 0, -8.5); g.quadraticCurveTo(3, -6, 6, -8.5);
+      g.moveTo(-13, -28 + eY * 0.3); g.lineTo(-4.5, -31 + eY * 0.3); g.moveTo(4.5, -31 + eY * 0.3); g.lineTo(13, -28 + eY * 0.3);
+    } else if (moodAmtSmug > 0.5) { g.moveTo(-7, -10); g.quadraticCurveTo(0, -4.5, 9, -12); }
+    else { g.moveTo(-4.5, -10); g.quadraticCurveTo(0, -5.5, 4.5, -10); }
+    g.stroke();
+    // buttons: 2x2 coloured grid on the left, big red on the right
     g.lineWidth = 1.8;
-    if (moodAmtWorried > 0.1) {
-      g.globalAlpha = moodAmtWorried;
-      g.beginPath(); g.moveTo(-13, -28 + eY * 0.3); g.lineTo(-4.5, -31.5 + eY * 0.3); g.moveTo(4.5, -31.5 + eY * 0.3); g.lineTo(13, -28 + eY * 0.3); g.stroke();
-      g.beginPath(); g.moveTo(-4, -8); g.quadraticCurveTo(0, -11.5, 4, -8); g.stroke();
-      g.globalAlpha = 1;
-    }
-    if (moodAmtSmug > 0.1) {
-      g.globalAlpha = moodAmtSmug;
-      g.beginPath(); g.moveTo(-5, -9); g.quadraticCurveTo(1, -6.5, 7, -11.5); g.stroke();
-      g.globalAlpha = 1;
-    }
-    // buttons: four small on the left, one big red on the right
-    g.lineWidth = 1.8;
-    const bxs = -12, bys = 20;
     for (let i = 0; i < 4; i++) {
-      const bx2 = bxs + (i === 0 ? -6 : i === 1 ? 6 : 0), by2 = bys + (i === 2 ? -6 : i === 3 ? 6 : 0);
-      g.beginPath(); g.arc(bx2, by2, 3.1, 0, TAU); g.fillStyle = C.solar; g.fill(); g.stroke();
+      g.beginPath(); g.arc(-17 + (i % 2) * 9, 14 + (i >> 1) * 9, 3.7, 0, TAU);
+      g.fillStyle = i === 0 ? C.solar : i === 1 ? C.money : i === 2 ? C.power : C.brick; g.fill(); g.stroke();
     }
-    g.beginPath(); g.arc(12, 17, 7.5, 0, TAU); g.fillStyle = C.danger; g.fill(); g.lineWidth = OUTLINE_PX; g.stroke();
-    g.beginPath(); g.arc(10, 14.5, 2.6, Math.PI, Math.PI * 1.6); g.lineWidth = 1.6; g.strokeStyle = PAPER; g.stroke();
-    g.strokeStyle = INK;
-    g.fillStyle = KEYS; g.lineWidth = 1.4;
-    g.beginPath(); g.roundRect(-10, 33, 8, 3, 1.5); g.roundRect(2, 33, 8, 3, 1.5); g.fill(); g.stroke();
+    g.beginPath(); g.arc(14, 20, 9, 0, TAU); g.fillStyle = C.danger; g.fill(); g.lineWidth = OUTLINE_PX; g.stroke();
+    g.beginPath(); g.arc(11, 16.5, 1.7, 0, TAU); g.fillStyle = PAPER; g.fill();
     g.restore();
 
     // arms (after the body)
