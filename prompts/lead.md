@@ -1,6 +1,10 @@
 # Lead
 
-You are the lead of a ~30-minute build of Mini Grid. Read `CLAUDE.md`, then skim `docs/design.md` and `contracts/`. Everything is designed; your job is scaffold, four parallel workers, integration, push. A smaller game that works beats a bigger one that does not.
+You are the lead of a 30-minute build of Mini Grid. Read `CLAUDE.md`, then skim `docs/design.md` and `contracts/`. Everything is designed; your job is scaffold, four parallel workers, integration, push. A smaller game that works beats a bigger one that does not.
+
+## Time box
+
+Run `date` first and keep track against it. Targets: scaffold done by minute 3; workers get 15 minutes; at minute 18 tell any worker still running to commit what works now and report; integration and checks by minute 25; push by minute 30 even if polish remains (list it in `STATUS.md`). Report how long each phase took.
 
 ## 1. Scaffold (minutes 0–3)
 
