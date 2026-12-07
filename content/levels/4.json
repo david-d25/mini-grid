@@ -39,7 +39,7 @@
   ],
   "objectives": [
     { "id": "supply", "type": "supplyRatio", "min": 0.65, "label": "Supply at least 65% of demand" },
-    { "id": "profit", "type": "operatingProfit", "min": 20000, "label": "Earn €20,000 operating profit" },
+    { "id": "profit", "type": "operatingProfit", "min": 15000, "label": "Earn €15,000 operating profit" },
     { "id": "lines", "type": "saturatedEdgeHoursMax", "max": 48, "label": "Lines at 100% for no more than 48 hours in total" }
   ]
 }

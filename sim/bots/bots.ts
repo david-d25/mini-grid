@@ -83,7 +83,7 @@ export function greedyBot(): Bot {
  * sources matched to the profile around the hub, upgrades towers on saturated edges, keeps a reserve.
  */
 export function plannerBot(): Bot {
-  const planned = new Map<Id, { hub?: Id; sources: number }>();
+  const planned = new Map<Id, { hub?: Id; chainTip?: Id; sources: number }>();
   const LEAD_TICKS = 44;
   return {
     name: 'planner',
@@ -108,6 +108,13 @@ export function plannerBot(): Bot {
         const unit = kind === 'solar' ? bal.sources.solar.tiers[0].mw * 0.8 : kind === 'wind' ? bal.sources.wind.tiers[0].mw * 0.6 : bal.sources.gas.tiers[0].mw;
         const need = Math.max(1, Math.ceil(peak / unit));
         if (!plan.hub) {
+          // Reuse a tower already in reach of the factory.
+          const reuse = sim.state().towers
+            .filter((t) => dist(t.pos, f.pos) <= bal.towers.tiers[t.tier - 1].reach)
+            .sort((a, b) => dist(a.pos, f.pos) - dist(b.pos, f.pos))[0];
+          if (reuse) plan.hub = reuse.id;
+        }
+        if (!plan.hub) {
           if (!can(cost(bal, 'tower'))) continue;
           const tp = findSpot(sim, 'tower', f.pos, 64, 112);
           if (!tp) continue;
@@ -121,6 +128,25 @@ export function plannerBot(): Bot {
         if (hub.tier < wiresNeeded && !hub.build) {
           const pv = sim.preview({ t: 'upgrade', id: hub.id });
           if (pv.ok && can(pv.cost)) sim.apply({ t: 'upgrade', id: hub.id });
+        }
+        // Chain T1 towers from the hub toward the nearest tower that reaches a source, if close enough.
+        if (!connectedSources(sim, hub.id).length && !hub.build && can(cost(bal, 'tower'))) {
+          const fed = sim.state().towers
+            .filter((t) => t.id !== hub.id && !t.build && connectedSources(sim, t.id).length)
+            .sort((a, b) => dist(a.pos, hub.pos) - dist(b.pos, hub.pos))[0];
+          const lastHop = plan.chainTip ? sim.state().towers.find((t) => t.id === plan.chainTip) : hub;
+          if (fed && lastHop && dist(fed.pos, hub.pos) < 480) {
+            const d = dist(lastHop.pos, fed.pos);
+            if (d > bal.towers.tiers[0].reach) {
+              const k = Math.min(1, 144 / d);
+              const target = { x: lastHop.pos.x + (fed.pos.x - lastHop.pos.x) * k, y: lastHop.pos.y + (fed.pos.y - lastHop.pos.y) * k };
+              const tp = findSpot(sim, 'tower', target, 0, 48, (p) => dist(p, lastHop.pos) <= bal.towers.tiers[0].reach);
+              if (tp) {
+                const r = sim.apply({ t: 'build', kind: 'tower', pos: tp });
+                if (r.ok) plan.chainTip = r.id;
+              }
+            }
+          }
         }
         if (plan.sources < need && connectedSources(sim, f.id).length < need + 1 && can(cost(bal, kind))) {
           const sp = findSpot(sim, kind, hub.pos, 64, 144, (p) => dist(p, f.pos) > 56,

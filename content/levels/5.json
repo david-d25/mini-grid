@@ -43,7 +43,7 @@
     { "tick": 380, "cloud": "cloudy", "wind": "windy" }
   ],
   "objectives": [
-    { "id": "supply", "type": "supplyRatio", "min": 0.2, "label": "Supply at least 20% of demand" },
+    { "id": "supply", "type": "supplyRatio", "min": 0.1, "label": "Supply at least 10% of demand" },
     { "id": "profit", "type": "operatingProfit", "min": 20000, "label": "Earn €20,000 operating profit" },
     { "id": "finale", "type": "blackoutHoursMax", "max": 2, "fromDay": 4, "toDay": 5, "label": "No more than 2 blackout hours on days 4–5" }
   ]

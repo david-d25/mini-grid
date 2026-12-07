@@ -40,7 +40,7 @@
   ],
   "objectives": [
     { "id": "supply", "type": "supplyRatio", "min": 0.5, "label": "Supply at least 50% of demand" },
-    { "id": "profit", "type": "operatingProfit", "min": 7000, "label": "Earn €7,000 operating profit" },
+    { "id": "profit", "type": "operatingProfit", "min": 40000, "label": "Earn €40,000 operating profit" },
     { "id": "co2", "type": "co2Max", "max": 30, "label": "Emit no more than 30 t of CO₂" }
   ]
 }

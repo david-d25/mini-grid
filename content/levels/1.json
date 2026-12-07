@@ -168,14 +168,14 @@
     {
       "id": "supply",
       "type": "supplyRatio",
-      "min": 0.5,
-      "label": "Supply at least 50% of demand"
+      "min": 0.45,
+      "label": "Supply at least 45% of demand"
     },
     {
       "id": "profit",
       "type": "operatingProfit",
-      "min": 3000,
-      "label": "Earn €3,000 operating profit"
+      "min": 2500,
+      "label": "Earn €2,500 operating profit"
     },
     {
       "id": "day2",
