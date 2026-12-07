@@ -357,6 +357,7 @@ const glow = `drop-shadow(0 0 6px ${C.power})`;
   padding: 10px 12px; font-size: v-bind(fsBody); line-height: 1.4; box-shadow: 0 3px 0 v-bind(INK);
   animation: pop 0.25s ease-out;
 }
+.bubble:not(.clickable) { pointer-events: none; }
 .bubble.clickable { cursor: pointer; }
 .bubble.clickable:hover { background: v-bind(paperDark); }
 .bubble.side-left { right: 100%; bottom: 55%; margin-right: 6px; }
