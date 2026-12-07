@@ -12,6 +12,7 @@ const W = 54, H = 82, D = 20; // body width, height, depth
 const ARM = 30; // full arm length (two links of 15)
 const TAU = Math.PI * 2;
 const SCREEN = C.grassLight;
+const REST_YAW = -0.17; // at rest it stands a little turned, showing its dark right side
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const damp = (cur: number, target: number, lambda: number, dt: number) => cur + (target - cur) * (1 - Math.exp(-lambda * dt));
@@ -103,8 +104,8 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
       if (hasLook) thinkDir = ddx >= 0 ? 1 : -1;
       else thinkDir = bodyPageX < window.innerWidth / 2 ? 1 : -1;
       yawT = thinkDir * (20 * Math.PI) / 180;
-    } else if (hasLook) yawT = clamp(ddx / 500, -1, 1) * 0.6;
-    else yawT = Math.sin(now * 0.37) * 0.07;
+    } else if (hasLook) yawT = REST_YAW * 0.6 + clamp(ddx / 500, -1, 1) * 0.6;
+    else yawT = REST_YAW + Math.sin(now * 0.37) * 0.04;
     if (att && hasT && !hasPoint) leanT = clamp(ddx / 400, -1, 1) * 0.12;
     if (att) leanT += Math.sin(now * 3.2) * 0.04;
     yaw = damp(yaw, yawT, hasPoint ? 7 : 5, dt);
@@ -148,14 +149,14 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
     // ---- arms ----
     if (hasPoint) { const dx = pointX - bodyPageX; if (Math.abs(dx) > 14 * sCss) side = dx > 0 ? 1 : -1; }
     else if (att && hasLook) side = lookX - bodyPageX >= 0 ? 1 : -1;
-    const shY = by - 6;
+    const shY = by + 1;
     const lx = left - 1, rx = left + total + 1;
     const cl = Math.cos(lean), sl = Math.sin(lean);
     for (let i = 0; i < 2; i++) {
       const s = i === 0 ? -1 : 1;
       const shX = i === 0 ? lx : rx;
       // rest pose, with a gentle sway
-      let hx = s * 8 + Math.sin(now * 1.3 + i) * 1.5, hy = 22 + Math.sin(now * 1.7 + i * 2) * 1.2;
+      let hx = s * 6 + Math.sin(now * 1.3 + i) * 1.2, hy = 19 + Math.sin(now * 1.7 + i * 2) * 1;
       if (att && !hasPoint && s === side) { hx = s * 15 + Math.sin(now * 11) * 7; hy = -20 + Math.sin(now * 11) * 2; }
       if (think && s === 1) { hx = fcx + 7 - shX; hy = (by + 1) - shY; }
       if (hasPoint && s === side) {
@@ -194,11 +195,9 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
     // body: side face (solid ink band) then front face
     g.lineWidth = OUTLINE_PX; g.strokeStyle = INK;
     if (sw > 0.5) {
-      const nx = sideLeft ? fx0 : fx0 + fw, fxs = sideLeft ? left : left + total;
       const sk = 6 * Math.abs(Math.sin(yaw));
       g.beginPath();
-      g.moveTo(nx, top + 6); g.lineTo(fxs, top + 6 - sk); g.lineTo(fxs, bot - 6 - sk); g.lineTo(nx, bot - 6);
-      g.closePath();
+      g.roundRect(fx0 + (sideLeft ? -1 : 1) * (sw + 3), top - sk * 0.5, fw, H, Math.min(13, fw / 2));
       g.fillStyle = INK; g.fill(); g.stroke();
     }
     g.beginPath(); g.roundRect(fx0, top, fw, H, Math.min(13, fw / 2)); g.fillStyle = PAPER; g.fill(); g.stroke();
@@ -209,22 +208,22 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
     g.lineWidth = OUTLINE_PX;
     // screen: thick ink bezel, pale green glass, gloss streak
     g.beginPath(); g.roundRect(-23, -37, 46, 38, 8); g.fillStyle = INK; g.fill();
-    g.beginPath(); g.roundRect(-19.5, -33.5, 39, 31, 4.5); g.fillStyle = SCREEN; g.fill();
+    g.beginPath(); g.roundRect(-20.5, -34.5, 41, 33, 5.5); g.fillStyle = SCREEN; g.fill();
     g.save();
-    g.beginPath(); g.roundRect(-19.5, -33.5, 39, 31, 4.5); g.clip();
-    g.globalAlpha = 0.65; g.fillStyle = PAPER;
-    g.beginPath(); g.moveTo(-19.5, -33.5); g.lineTo(-6, -33.5); g.lineTo(-19.5, -17); g.closePath(); g.fill();
+    g.beginPath(); g.roundRect(-20.5, -34.5, 41, 33, 5.5); g.clip();
+    g.globalAlpha = 0.8; g.fillStyle = PAPER;
+    g.beginPath(); g.moveTo(-15, -34.5); g.lineTo(-10.5, -34.5); g.lineTo(-20.5, -22.5); g.lineTo(-20.5, -28); g.closePath(); g.fill();
     g.globalAlpha = 1;
     g.restore();
     g.strokeStyle = INK;
     // eyes
     const lid = moodAmtSmug * 0.5;
     for (let i = 0; i < 2; i++) {
-      const ex = (i === 0 ? -8 : 8) + eX + yaw * 2, ey = -19 + eY;
-      let ry = 5.8 * (1 - blink * 0.92);
+      const ex = (i === 0 ? -8.5 : 8.5) + eX + yaw * 2, ey = -19.5 + eY;
+      let ry = 6.6 * (1 - blink * 0.92);
       if (thinkAmt > 0 && i === 1) ry = Math.max(1, ry * (1 - 0.7 * thinkAmt));
-      g.beginPath(); g.ellipse(ex, ey, 3.4, ry, 0, 0, TAU); g.fillStyle = INK; g.fill();
-      if (blink < 0.4) { g.beginPath(); g.arc(ex - 1, ey - ry * 0.45, 1.2, 0, TAU); g.fillStyle = PAPER; g.fill(); }
+      g.beginPath(); g.ellipse(ex, ey, 4.1, ry, 0, 0, TAU); g.fillStyle = INK; g.fill();
+      if (blink < 0.4) { g.beginPath(); g.arc(ex - 1.2, ey - ry * 0.42, 1.6, 0, TAU); g.fillStyle = PAPER; g.fill(); }
       if (lid > 0.02) {
         const yCut = ey - ry + 2 * ry * lid;
         g.fillStyle = SCREEN;
@@ -238,7 +237,7 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
       g.moveTo(-6, -8.5); g.quadraticCurveTo(-3, -11, 0, -8.5); g.quadraticCurveTo(3, -6, 6, -8.5);
       g.moveTo(-13, -28 + eY * 0.3); g.lineTo(-4.5, -31 + eY * 0.3); g.moveTo(4.5, -31 + eY * 0.3); g.lineTo(13, -28 + eY * 0.3);
     } else if (moodAmtSmug > 0.5) { g.moveTo(-7, -10); g.quadraticCurveTo(0, -4.5, 9, -12); }
-    else { g.moveTo(-4.5, -10); g.quadraticCurveTo(0, -5.5, 4.5, -10); }
+    else { g.moveTo(-4, -9.5); g.quadraticCurveTo(0, -6, 4, -9.5); }
     g.stroke();
     // buttons: 2x2 coloured grid on the left, big red on the right
     g.lineWidth = 1.8;
