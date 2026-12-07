@@ -1,82 +1,115 @@
 <script setup lang="ts">
-// Stub shell: replaced by the UI worker. Play opens level 1 through the module stubs.
-import { computed, nextTick, onBeforeUnmount, ref, shallowRef } from 'vue';
-import { createGameController, createSim } from '../sim';
-import { createWorldRenderer } from '../render';
-import { AssistantDock } from '../assistant/chat';
-import { BALANCE, LEVEL_1 } from '../contracts/mocks';
-import type { GameController } from '../contracts/state';
-import type { ViewState, WorldRenderer } from '../contracts/render';
-import type { TourView } from '../contracts/modules';
-import { FONT, INK, PAPER } from '../contracts/theme';
+// App shell: Main -> Level select -> Game -> End screen.
+import { ref, shallowRef } from 'vue';
+import { C, FONT, FONT_SIZES, INK, PAPER, RADIUS_PX, OUTLINE_PX, shade } from '../contracts/theme';
+import type { LevelDef } from '../contracts/level';
+import type { GameState, Sim } from '../contracts/state';
+import MainScreen from './screens/MainScreen.vue';
+import LevelSelect from './screens/LevelSelect.vue';
+import GameScreen from './screens/GameScreen.vue';
+import EndScreen from './screens/EndScreen.vue';
+import { LEVELS, saveStars } from './data';
 
-const playing = ref(false);
-const canvas = ref<HTMLCanvasElement | null>(null);
-const root = ref<HTMLDivElement | null>(null);
-const controller = shallowRef<GameController | null>(null);
-const step = ref(0);
-let renderer: WorldRenderer | null = null;
-let raf = 0;
-const view: ViewState = { hover: null, selected: null, ghost: null, overlay: null, highlight: [], arrowAt: null };
+type Screen = 'main' | 'select' | 'game' | 'end';
+const screen = ref<Screen>('main');
+const level = shallowRef<LevelDef>(LEVELS[0]);
+const runKey = ref(0);
+const ended = shallowRef<{ state: GameState; sim: Sim } | null>(null);
 
-const tour = computed<TourView | null>(() => {
-  const s = LEVEL_1.tutorial?.[step.value];
-  if (!s) return null;
-  return { key: s.id, text: s.text, target: null, continue: 'click' in s.waitFor };
-});
-
-async function play() {
-  playing.value = true;
-  await nextTick();
-  const sim = createSim();
-  sim.load(LEVEL_1, BALANCE);
-  controller.value = createGameController(sim, BALANCE);
-  renderer = createWorldRenderer(canvas.value!, (k, p) => sim.cellFactor(k, p));
-  renderer.setLevel(LEVEL_1);
-  const fit = () => renderer?.resize(root.value!.clientWidth, root.value!.clientHeight);
-  fit();
-  window.addEventListener('resize', fit);
-  const loop = (t: number) => {
-    const c = controller.value!;
-    c.update(t);
-    renderer!.render(c.sim.state(), c.alpha(), view, t / 1000);
-    raf = requestAnimationFrame(loop);
-  };
-  raf = requestAnimationFrame(loop);
+function play(l: LevelDef) {
+  level.value = l;
+  runKey.value++;
+  screen.value = 'game';
 }
-onBeforeUnmount(() => {
-  cancelAnimationFrame(raf);
-  renderer?.destroy();
-});
+function onEnded(sim: Sim) {
+  const state = structuredClone(sim.state()) as GameState;
+  saveStars(level.value.id, state.stars);
+  ended.value = { state, sim };
+  screen.value = 'end';
+}
+function next() {
+  const i = LEVELS.findIndex((l) => l.id === level.value.id);
+  if (LEVELS[i + 1]) play(LEVELS[i + 1]);
+  else screen.value = 'select';
+}
+
+const cssVars = {
+  '--ink': INK,
+  '--paper': PAPER,
+  '--paper-dim': shade(PAPER, 0.06),
+  '--paper-hover': shade(PAPER, 0.1),
+  '--danger': C.danger,
+  '--money': C.money,
+  '--power': C.power,
+  '--solar': C.solar,
+  '--night': C.solar,
+  '--day': C.road,
+  '--grass': C.grass,
+  '--radius': `${RADIUS_PX}px`,
+  '--outline': `${OUTLINE_PX}px`,
+  '--fs-small': `${FONT_SIZES.small}px`,
+  '--fs-body': `${FONT_SIZES.body}px`,
+  '--fs-title': `${FONT_SIZES.title}px`,
+  '--fs-hero': `${FONT_SIZES.hero}px`,
+  fontFamily: FONT,
+};
 </script>
 
 <template>
-  <div class="app" :style="{ fontFamily: FONT, color: INK, background: PAPER }">
-    <div v-if="!playing" class="title">
-      <h1>Mini Grid</h1>
-      <button @click="play">Play</button>
-    </div>
-    <div v-else ref="root" class="game">
-      <canvas ref="canvas"></canvas>
-      <AssistantDock
-        v-if="controller"
-        :controller="controller"
-        :level="LEVEL_1"
-        :selected="null"
-        :tour="tour"
-        :ghost="null"
-        @tour-next="step++"
-      />
-    </div>
+  <div class="app" :style="cssVars">
+    <MainScreen v-if="screen === 'main'" @play="screen = 'select'" />
+    <LevelSelect v-else-if="screen === 'select'" @back="screen = 'main'" @pick="play" />
+    <GameScreen
+      v-else-if="screen === 'game'"
+      :key="runKey"
+      :level="level"
+      @ended="onEnded"
+      @exit="screen = 'select'"
+      @restart="play(level)"
+    />
+    <EndScreen
+      v-else-if="screen === 'end' && ended"
+      :level="level"
+      :state="ended.state"
+      :sim="ended.sim"
+      @retry="play(level)"
+      @next="next"
+      @select="screen = 'select'"
+    />
   </div>
 </template>
 
 <style>
-html, body, #app { margin: 0; height: 100%; }
-.app { height: 100%; }
-.title { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; }
-.title button { font-size: 18px; padding: 8px 24px; cursor: pointer; }
-.title button:hover { filter: brightness(0.92); }
-.game { position: relative; width: 100%; height: 100%; overflow: hidden; }
-.game canvas { display: block; }
+html, body, #app { margin: 0; height: 100%; overflow: hidden; }
+.app { height: 100%; color: var(--ink); background: var(--paper); font-size: var(--fs-body); user-select: none; }
+.card {
+  background: var(--paper);
+  border: var(--outline) solid var(--ink);
+  border-radius: var(--radius);
+}
+.btn {
+  font: inherit;
+  font-size: var(--fs-body);
+  color: var(--ink);
+  background: var(--paper);
+  border: var(--outline) solid var(--ink);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.1s, box-shadow 0.1s;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.btn:hover:not(:disabled) { background: var(--paper-hover); transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink); }
+.btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--ink); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.btn.primary { background: var(--power); font-weight: 700; }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.05); background: var(--power); }
+.btn.danger { background: var(--danger); color: var(--paper); }
+.btn.quiet { border-color: transparent; box-shadow: none; background: transparent; text-decoration: underline; opacity: 0.75; }
+.btn.quiet:hover { opacity: 1; background: var(--paper-dim); }
+.modal-back { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ink) 40%, transparent); z-index: 50; }
+.modal { padding: 20px 24px; min-width: 260px; display: flex; flex-direction: column; gap: 10px; text-align: center; }
+.modal h2 { margin: 0 0 6px; font-size: var(--fs-title); }
+.stars { color: var(--power); letter-spacing: 2px; -webkit-text-stroke: 1px var(--ink); }
+.stars .off { color: var(--paper-dim); }
 </style>
