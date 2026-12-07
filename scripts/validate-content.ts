@@ -3,12 +3,13 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { LevelDef, TerrainShape } from '../contracts/level';
 import { SAFE_AREA } from '../contracts/level';
 import type { Balance } from '../contracts/balance';
 import type { PhraseBank, PhraseEvent } from '../contracts/assistant';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const errors: string[] = [];
 const warnings: string[] = [];
 const err = (m: string) => errors.push(m);
