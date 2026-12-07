@@ -1,6 +1,6 @@
-// Stub: replaced by the sim worker.
 import type { SimModule } from '../contracts/modules';
-import { MockSim, StubController } from '../contracts/mocks';
+import { RealSim } from './sim';
+import { SimController } from './controller';
 
-export const createSim: SimModule['createSim'] = () => new MockSim();
-export const createGameController: SimModule['createGameController'] = (s, b) => new StubController(s, b);
+export const createSim: SimModule['createSim'] = () => new RealSim();
+export const createGameController: SimModule['createGameController'] = (s, b) => new SimController(s, b);
