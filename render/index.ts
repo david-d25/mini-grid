@@ -6,6 +6,7 @@ import { WORLD, type LevelDef, GRID } from '../contracts/level';
 import { TERMINAL, TOWER_ATTACH, WIRE_HIT_PX, WIRE_SAG, type DrawArgs } from '../contracts/sprites';
 import { C, FONT, INK, PAPER, TINT, shade } from '../contracts/theme';
 import { lite, mix, rgb, rng } from './color';
+import balance from '../content/balance.json';
 import { buildTerrain, type TerrainDyn } from './terrain';
 import { factorySprites, sourceSprites, towerSprites, type ObjSprite } from './sprites';
 
@@ -13,6 +14,9 @@ const TAU = Math.PI * 2;
 const WIND_AMT = { calm: 0.1, breeze: 0.35, windy: 0.7, strong: 1 } as const;
 const CLOUD_AMT = { clear: 2, cloudy: 5.5, overcast: 10 } as const;
 const DASH = [3, 9];
+/** Game ticks per real second at 1x; clouds drift in proportion to the observed game speed. */
+const TICKS_PER_SEC_1X = balance.time.ticksPerDay / (balance.time.msPerDayAt1x / 1000);
+const PAUSED_CLOUD_SPEED = 0.3; // clouds still drift a little while paused
 const NO_DASH: number[] = [];
 
 interface Node {
@@ -65,6 +69,7 @@ export const createWorldRenderer: RenderModule['createWorldRenderer'] = (canvas,
   let clouds: { fx: number; fy: number; s: number; v: number; seed: number }[] = [];
   let cloudAmt = 2;
   let lastNow = 0;
+  let cloudDrift = 0, lastGame = -1, gameRate = 0;
   const rotors = new Map<Id, number>();
   const nodes = new Map<Id, Node>();
   let lastState: Readonly<GameState> | null = null;
@@ -346,6 +351,11 @@ export const createWorldRenderer: RenderModule['createWorldRenderer'] = (canvas,
     const windAmt = WIND_AMT[state.weather.wind];
     const night = dayLight(state.minuteOfDay + alpha * 15, tint);
     cloudAmt += (CLOUD_AMT[state.weather.cloud] - cloudAmt) * Math.min(1, dt * 0.6);
+    // Game speed from how fast game time advances, smoothed; clouds speed up at 2x / 4x.
+    const game = state.tick + alpha;
+    if (lastGame >= 0 && dt > 0 && game >= lastGame) gameRate += ((game - lastGame) / dt - gameRate) * Math.min(1, dt * 2);
+    lastGame = game;
+    cloudDrift += dt * Math.max(PAUSED_CLOUD_SPEED, gameRate / TICKS_PER_SEC_1X);
     for (const s of state.sources) {
       if (s.kind !== 'wind') continue;
       const om = s.outputMW > 0.05 ? 0.6 + Math.min(1, s.outputMW / 9) * 4.4 : 0;
@@ -393,7 +403,7 @@ export const createWorldRenderer: RenderModule['createWorldRenderer'] = (canvas,
     const span = (v.x1 - v.x0) + 500;
     const cloudPos = (c: (typeof clouds)[number], out: number[]) => {
       const sp = (14 + windAmt * 70) * c.v;
-      out[0] = ((c.fx * span + t * sp) % span) + v.x0 - 250;
+      out[0] = ((c.fx * span + cloudDrift * sp) % span) + v.x0 - 250;
       out[1] = v.y0 + 40 + c.fy * (v.y1 - v.y0 - 80) + Math.sin(t * 0.07 + c.seed) * 12;
     };
     const cloudShape = (cx: number, cy: number, s: number) => {

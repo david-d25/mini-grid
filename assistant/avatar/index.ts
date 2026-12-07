@@ -12,7 +12,8 @@ const W = 54, H = 82, D = 20; // body width, height, depth
 const ARM = 30; // full arm length (two links of 15)
 const TAU = Math.PI * 2;
 const SCREEN = C.grassLight;
-const REST_YAW = -0.17; // at rest it stands a little turned, showing its dark right side
+const REST_YAW = -0.12;
+const MAX_YAW = 0.32; // stronger turns make the back plate visibly come apart from the front // at rest it stands a little turned, showing its dark right side
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 const damp = (cur: number, target: number, lambda: number, dt: number) => cur + (target - cur) * (1 - Math.exp(-lambda * dt));
@@ -99,12 +100,12 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
     const tx = hasPoint ? pointX : lookX, ty = hasPoint ? pointY : lookY;
     const hasT = hasPoint || hasLook;
     const ddx = tx - bodyPageX;
-    if (hasPoint) yawT = clamp(ddx / 220, -1, 1) * 0.95;
+    if (hasPoint) yawT = clamp(ddx / 220, -1, 1) * MAX_YAW;
     else if (think) {
       if (hasLook) thinkDir = ddx >= 0 ? 1 : -1;
       else thinkDir = bodyPageX < window.innerWidth / 2 ? 1 : -1;
-      yawT = thinkDir * (20 * Math.PI) / 180;
-    } else if (hasLook) yawT = REST_YAW * 0.6 + clamp(ddx / 500, -1, 1) * 0.6;
+      yawT = thinkDir * MAX_YAW * 0.7;
+    } else if (hasLook) yawT = REST_YAW * 0.6 + clamp(ddx / 500, -1, 1) * MAX_YAW * 0.6;
     else yawT = REST_YAW + Math.sin(now * 0.37) * 0.04;
     if (att && hasT && !hasPoint) leanT = clamp(ddx / 400, -1, 1) * 0.12;
     if (att) leanT += Math.sin(now * 3.2) * 0.04;
@@ -197,7 +198,7 @@ export const createMascot: AvatarModule['createMascot'] = (canvas) => {
     if (sw > 0.5) {
       const sk = 6 * Math.abs(Math.sin(yaw));
       g.beginPath();
-      g.roundRect(fx0 + (sideLeft ? -1 : 1) * (sw + 3), top - sk * 0.5, fw, H, Math.min(13, fw / 2));
+      g.roundRect(fx0 + (sideLeft ? -1 : 1) * Math.min(sw + 3, 6), top - sk * 0.5, fw, H, Math.min(13, fw / 2));
       g.fillStyle = INK; g.fill(); g.stroke();
     }
     g.beginPath(); g.roundRect(fx0, top, fw, H, Math.min(13, fw / 2)); g.fillStyle = PAPER; g.fill(); g.stroke();

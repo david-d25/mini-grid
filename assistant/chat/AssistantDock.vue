@@ -373,9 +373,9 @@ const glow = `drop-shadow(0 0 6px ${C.power})`;
   background: v-bind(PAPER); border: v-bind(outline); border-radius: v-bind(radius); box-shadow: 0 3px 0 v-bind(INK);
   display: flex; flex-direction: column; font-size: v-bind(fsBody);
 }
-.panel-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: v-bind(outline); font-weight: 700; }
-.close { border: none; background: none; font-size: 18px; cursor: pointer; color: v-bind(INK); border-radius: 4px; }
-.close:hover { background: v-bind('C.power'); }
+.panel-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: v-bind(outline); font-weight: 700; background: v-bind(INK); color: v-bind(PAPER); border-radius: 6px 6px 0 0; }
+.close { border: none; background: none; font-size: 18px; cursor: pointer; color: v-bind(PAPER); border-radius: 4px; }
+.close:hover { background: v-bind('C.power'); color: v-bind(INK); }
 .list { max-height: 220px; min-height: 80px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
 .msg { padding: 6px 8px; border-radius: v-bind(radius); max-width: 85%; line-height: 1.35; border: v-bind(outline); }
 .msg.user { align-self: flex-end; background: v-bind('C.power'); }

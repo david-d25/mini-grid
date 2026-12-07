@@ -278,7 +278,9 @@ function onClick(e: MouseEvent) {
     tick.value++;
     checkTour({ build: kind });
     if (step.value && 'connected' in step.value.waitFor) checkTour();
-    if (isBuildTool.value) onMove(e);
+    // One placement per pick: back to the select tool after every successful build.
+    if (tool.value !== 'select') setTool('select', true);
+    onMove(e);
     return;
   }
   if (tool.value === 'demolish') {
