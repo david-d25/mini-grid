@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Mascot demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #B7D195; font: 13px system-ui, sans-serif; overflow: hidden; }
+  #m { position: fixed; width: 240px; height: 280px; transition: left .6s ease, top .6s ease; }
+  #bar { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 560px; }
+  button { font: inherit; padding: 5px 10px; border: 2px solid #2B2D42; border-radius: 8px; background: #FAF7F0; color: #2B2D42; cursor: pointer; }
+  button:hover { background: #fff; }
+  #t { position: fixed; width: 24px; height: 24px; margin: -12px 0 0 -12px; border: 3px solid #D7263D; border-radius: 50%; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="m"></canvas>
+<div id="t"></div>
+<div id="bar">
+  <button data-state="idle">Idle</button><button data-state="attention">Attention</button><button data-state="thinking">Thinking</button>
+  <button data-mood="neutral">Neutral</button><button data-mood="smug">Smug</button><button data-mood="worried">Worried</button>
+  <button id="look">Look at cursor: off</button><button id="clear">Clear point</button>
+  <button data-corner="tl">Top left</button><button data-corner="tr">Top right</button><button data-corner="bl">Bottom left</button><button data-corner="br">Bottom right</button><button data-corner="c">Centre</button>
+  <p style="width:100%;text-align:center;margin:4px">Click the page to point at that spot.</p>
+</div>
+<script type="module" src="./demo.ts"></script>
+</body>
+</html>
