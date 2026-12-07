@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>World renderer demo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2B2D42; font: 13px system-ui, sans-serif; overflow: hidden; }
+  canvas { width: 100vw; height: 100vh; display: block; }
+  #bar { position: fixed; top: 8px; left: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; padding: 5px 10px; border: 2px solid #2B2D42; border-radius: 8px; background: #FAF7F0; color: #2B2D42; cursor: pointer; }
+  button:hover { background: #fff; }
+  #info { background: #FAF7F0; color: #2B2D42; padding: 5px 10px; border: 2px solid #2B2D42; border-radius: 8px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="bar">
+  <button data-level="1">Level 1</button><button data-level="3">Level 3</button>
+  <button data-ghost="tower">Ghost tower</button><button data-ghost="solar">Ghost solar</button><button data-ghost="wind">Ghost wind</button><button data-ghost="">No ghost</button>
+  <button data-overlay="solar">Solar map</button><button data-overlay="wind">Wind map</button><button data-overlay="">No map</button>
+  <button id="grey">Greyscale (G)</button><button id="fast">Time x4</button><button id="night">Jump to 22:00</button>
+  <span id="info"></span>
+</div>
+<script type="module" src="./demo.ts"></script>
+</body>
+</html>
