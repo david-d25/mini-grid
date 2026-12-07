@@ -33,7 +33,7 @@
     { "tick": 160, "cloud": "clear" }
   ],
   "objectives": [
-    { "id": "supply", "type": "supplyRatio", "min": 0.33, "label": "Supply at least 33% of demand" },
+    { "id": "supply", "type": "supplyRatio", "min": 0.28, "label": "Supply at least 28% of demand" },
     { "id": "profit", "type": "operatingProfit", "min": 6000, "label": "Earn €6,000 operating profit" },
     { "id": "steady", "type": "maxContinuousUnpoweredHours", "max": 3, "label": "No factory without power for more than 3 hours in a row" }
   ]
