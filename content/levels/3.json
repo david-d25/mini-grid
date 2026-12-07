@@ -1,0 +1,46 @@
+{
+  "id": "night-shift",
+  "number": 3,
+  "name": "Night Shift",
+  "blurb": "Some factories never sleep. The sun does. Wind or gas?",
+  "days": 4,
+  "startMinute": 420,
+  "startCash": 30000,
+  "seed": 303,
+  "allowed": ["tower", "solar", "wind", "gas"],
+  "maxTier": 2,
+  "terrain": [
+    { "type": "water", "points": [[0, 560], [400, 540], [700, 575], [1000, 550], [1280, 560], [1280, 720], [0, 720]] },
+    { "type": "hill", "points": [[820, 150], [980, 130], [1080, 190], [1000, 260], [860, 250]] },
+    { "type": "forest", "points": [[420, 160], [560, 150], [600, 230], [480, 260], [400, 220]] },
+    { "type": "city", "points": [[60, 130], [200, 130], [210, 230], [70, 240]] },
+    { "type": "field", "points": [[240, 420], [380, 410], [390, 500], [250, 505]] },
+    { "type": "road", "points": [[0, 300], [640, 310], [1280, 320]] }
+  ],
+  "factories": [
+    { "id": "f1", "name": "Print Shop", "pos": { "x": 640, "y": 304 }, "size": "S", "profile": "day", "arrivesAtTick": 0 },
+    { "id": "f2", "name": "Cold Storage", "pos": { "x": 896, "y": 432 }, "size": "M", "profile": "allday", "arrivesAtTick": 24 },
+    { "id": "f3", "name": "Night Bakery", "pos": { "x": 1152, "y": 416 }, "size": "M", "profile": "evening", "arrivesAtTick": 132 }
+  ],
+  "prebuilt": [
+    { "id": "s1", "kind": "solar", "pos": { "x": 304, "y": 384 }, "tier": 1 },
+    { "id": "t1", "kind": "tower", "pos": { "x": 416, "y": 368 }, "tier": 1 },
+    { "id": "t2", "kind": "tower", "pos": { "x": 560, "y": 352 }, "tier": 1 }
+  ],
+  "weather": [
+    { "tick": 0, "cloud": "clear", "wind": "breeze" },
+    { "tick": 40, "wind": "windy" },
+    { "tick": 92, "cloud": "cloudy", "wind": "breeze" },
+    { "tick": 124, "wind": "calm" },
+    { "tick": 148, "cloud": "clear", "wind": "windy" },
+    { "tick": 204, "wind": "breeze" },
+    { "tick": 252, "wind": "strong" },
+    { "tick": 296, "cloud": "overcast", "wind": "windy" },
+    { "tick": 320, "cloud": "cloudy" }
+  ],
+  "objectives": [
+    { "id": "supply", "type": "supplyRatio", "min": 0.5, "label": "Supply at least 50% of demand" },
+    { "id": "profit", "type": "operatingProfit", "min": 7000, "label": "Earn €7,000 operating profit" },
+    { "id": "co2", "type": "co2Max", "max": 30, "label": "Emit no more than 30 t of CO₂" }
+  ]
+}

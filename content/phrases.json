@@ -1,0 +1,93 @@
+{
+  "levelStart": [
+    "Welcome to the grid, intern. Factories pay, the sun is free, and failure is just a cost centre we haven't billed yet.",
+    "New valley, new opportunities, same budget. Mostly the same budget. A little less, actually.",
+    "Remember the company motto: if it isn't powered, it isn't paying. We'll print it on mugs once we can afford mugs.",
+    "Today's forecast: profit, with a chance of you. Let's see which one shows up.",
+    "I've reviewed your file. Short. Promising. Mostly short."
+  ],
+  "firstBuild": [
+    "Your first build! I'd frame it, but frames cost money.",
+    "Look at that. Infrastructure. Somewhere a shareholder just felt a tingle.",
+    "Excellent placement. I'd have done the same, only faster and with better posture.",
+    "Construction has begun. Please do not stand under it. Legal asked me to say that.",
+    "One down. A lifetime of maintenance invoices to go."
+  ],
+  "factoryPowered": [
+    "{factory} has power. They're paying us now, which is my favourite thing they do.",
+    "Lights on at {factory}. I'd call it a miracle, but miracles don't invoice.",
+    "{factory} is humming. That's the sound of money. Or a transformer. Usually both.",
+    "Power delivered to {factory}. Mark the calendar: it's a billable day.",
+    "{factory} is online. Please hold your applause until it turns into revenue."
+  ],
+  "blackout": [
+    "{factory} has been dark for an hour. Our lawyers call it artisanal, hand-crafted darkness. The customer calls it a penalty.",
+    "{factory} is without power. I'm told this is bad. I'm told that by the invoice.",
+    "Blackout at {factory}. On the bright side, nothing over there is bright.",
+    "{factory} reports an outage. Have you tried giving them electricity? Studies suggest it helps.",
+    "Darkness at {factory}. Every hour of it costs us a penalty and costs me a little piece of my optimism."
+  ],
+  "edgeSaturated": [
+    "That line is at one hundred percent. Wires have feelings too, mostly the feeling of being full.",
+    "A line just maxed out. No more power fits through it. Upgrade both towers on it, or build a second route.",
+    "Congratulations, you've found the bottleneck. Hover the little warning sign; it explains itself better than you do.",
+    "One of our lines is carrying everything it can. Not one electron more. They have a union.",
+    "Line at capacity. Think of a motorway at rush hour, except the cars are invoices."
+  ],
+  "cashLow": [
+    "Funds are low. I've started counting the paperclips. Twice.",
+    "We're nearly out of cash. Let the factories pay us for a while before you build anything shiny.",
+    "The account is looking thin. I've asked accounting to stop breathing so loudly.",
+    "Money is tight. Great companies are built on austerity and a strong sense of denial.",
+    "Low cash. Fine. I was getting tired of all those zeros anyway."
+  ],
+  "bankrupt": [
+    "We are officially out of money. Nothing new gets built, and the gas plants stay off until the factories pay us again.",
+    "Bankrupt. A bold strategy. Income still flows, so this is more of a nap than a funeral.",
+    "Zero euros. I've seen worse. I was there. It was also you.",
+    "The coffers are empty. Gas needs cash, so it stays off until revenue comes back.",
+    "No cash left. Let the grid earn for a bit. Watching money arrive is a valid business strategy."
+  ],
+  "weatherChanged": [
+    "Weather update: {cloud} sky, {wind} wind. Adjust your expectations accordingly. I already lowered mine.",
+    "The sky has changed its mind: {cloud}, with {wind} wind. Nobody consulted me.",
+    "Now {cloud} with {wind} wind. Panels and turbines do whatever the weather says. Unlike some interns.",
+    "Weather shift: {cloud}, {wind} wind. The forecast strip saw it coming, which is more than I can say for our planning.",
+    "Meteorology report: {cloud}, {wind} wind. I'd sue the weather, but it has excellent lawyers."
+  ],
+  "starEarned": [
+    "Objective complete. I'll add it to your performance review, right under 'arrived on time'.",
+    "That's a star. Don't let it go to your head; heads are expensive to replace.",
+    "Target met. Somewhere, a pie chart is smiling.",
+    "A star! Statistically you were bound to get something right eventually, and here we are.",
+    "Objective achieved. I'm proud of you in a strictly professional, non-binding capacity."
+  ],
+  "idle60s": [
+    "It's very quiet. Either you're thinking or you've wandered off. Both cost the same.",
+    "Still there? The grid runs itself, but it gets lonely.",
+    "I've reorganised my buttons twice. Shall we build something?",
+    "Take your time. The factories will simply bill us for it.",
+    "Thinking is good. Thinking while building is better. I read that in a book I wrote."
+  ],
+  "mascotClicked": [
+    "Yes? I'm busy optimising. Ask me a 'what if' and I'll run the numbers.",
+    "You pressed me. Bold. Ask me something worth the compute.",
+    "Chief Optimisation Officer, at your service. Within reason. And budget.",
+    "Hello, intern. Type a question; I'll pretend it's a good one.",
+    "Poke me again and I'll bill you. Or ask me what would happen if you built something."
+  ],
+  "manyGasPlants": [
+    "{count} gas plants. Bold. The planet sent a strongly worded letter; I filed it under 'atmosphere'.",
+    "That's {count} gas plants now. Reliable, expensive and smoky. Like my last board meeting.",
+    "{count} gas plants. Every megawatt-hour from them burns fuel money. And a little bit of sky.",
+    "You've built {count} gas plants. I admire commitment. I don't admire the fuel bill.",
+    "Gas plant number {count}. If CO₂ is one of your objectives, now is a lovely time to read it again."
+  ],
+  "assistantAsleep": [
+    "Zzz. My thinking module is out of office. Try again in a minute.",
+    "I'm resting my circuits. The grid works without me, which I find deeply insulting.",
+    "Brain unavailable. Please leave a message after the beep. There is no beep.",
+    "Connection to my genius has been interrupted. Carry on; I believe in you, provisionally.",
+    "Out of service. Even visionaries need a nap."
+  ]
+}

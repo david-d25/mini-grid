@@ -1,0 +1,40 @@
+{
+  "id": "cloudy-valley",
+  "number": 2,
+  "name": "Cloudy Valley",
+  "blurb": "A second factory is coming, and so are the clouds. Upgrade your lines.",
+  "days": 3,
+  "startMinute": 420,
+  "startCash": 24000,
+  "seed": 202,
+  "allowed": ["tower", "solar"],
+  "maxTier": 2,
+  "terrain": [
+    { "type": "water", "points": [[40, 130], [220, 125], [280, 180], [210, 232], [60, 222]] },
+    { "type": "forest", "points": [[600, 140], [760, 130], [800, 200], [700, 250], [590, 220]] },
+    { "type": "forest", "points": [[1060, 520], [1240, 500], [1250, 610], [1080, 615]] },
+    { "type": "hill", "points": [[150, 470], [330, 440], [400, 520], [280, 600], [130, 580]] },
+    { "type": "city", "points": [[1100, 150], [1240, 150], [1240, 260], [1110, 250]] },
+    { "type": "road", "points": [[0, 300], [520, 320], [900, 420], [1280, 430]] }
+  ],
+  "factories": [
+    { "id": "f1", "name": "Bakery Works", "pos": { "x": 528, "y": 288 }, "size": "S", "profile": "day", "arrivesAtTick": 0 },
+    { "id": "f2", "name": "Glass Plant", "pos": { "x": 976, "y": 480 }, "size": "M", "profile": "day", "arrivesAtTick": 20 }
+  ],
+  "prebuilt": [
+    { "id": "s1", "kind": "solar", "pos": { "x": 256, "y": 384 }, "tier": 1 },
+    { "id": "t1", "kind": "tower", "pos": { "x": 400, "y": 336 }, "tier": 1 }
+  ],
+  "weather": [
+    { "tick": 0, "cloud": "clear", "wind": "breeze" },
+    { "tick": 96, "cloud": "cloudy" },
+    { "tick": 116, "cloud": "overcast" },
+    { "tick": 136, "cloud": "cloudy" },
+    { "tick": 160, "cloud": "clear" }
+  ],
+  "objectives": [
+    { "id": "supply", "type": "supplyRatio", "min": 0.33, "label": "Supply at least 33% of demand" },
+    { "id": "profit", "type": "operatingProfit", "min": 6000, "label": "Earn €6,000 operating profit" },
+    { "id": "steady", "type": "maxContinuousUnpoweredHours", "max": 3, "label": "No factory without power for more than 3 hours in a row" }
+  ]
+}

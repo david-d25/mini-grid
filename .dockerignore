@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+eval-results
+.env
+.env.*
+.git
+deployment
+test-results
+playwright-report

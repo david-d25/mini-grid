@@ -1,0 +1,50 @@
+{
+  "id": "peak-season",
+  "number": 5,
+  "name": "Peak Season",
+  "blurb": "A new factory every day, a dead-calm grey day 3, and evening prices that bite.",
+  "days": 5,
+  "startMinute": 420,
+  "startCash": 60000,
+  "seed": 505,
+  "allowed": ["tower", "solar", "wind", "gas", "battery"],
+  "maxTier": 3,
+  "terrain": [
+    { "type": "water", "points": [[900, 0], [1280, 0], [1280, 260], [1150, 240], [1000, 180], [920, 110]] },
+    { "type": "water", "points": [[520, 380], [640, 360], [700, 420], [640, 480], [540, 470]] },
+    { "type": "forest", "points": [[80, 140], [260, 130], [300, 220], [160, 250], [70, 210]] },
+    { "type": "forest", "points": [[300, 520], [460, 500], [500, 600], [330, 615]] },
+    { "type": "hill", "points": [[700, 150], [840, 140], [860, 230], [740, 250]] },
+    { "type": "city", "points": [[1060, 480], [1240, 470], [1250, 610], [1070, 612]] },
+    { "type": "field", "points": [[760, 470], [900, 460], [910, 560], [770, 570]] },
+    { "type": "road", "points": [[0, 330], [480, 330], [760, 300], [1280, 380]] }
+  ],
+  "factories": [
+    { "id": "f1", "name": "Tile Factory", "pos": { "x": 416, "y": 256 }, "size": "S", "profile": "day", "arrivesAtTick": 0 },
+    { "id": "f2", "name": "Ice Rink", "pos": { "x": 816, "y": 416 }, "size": "M", "profile": "allday", "arrivesAtTick": 0 },
+    { "id": "f3", "name": "Night Market", "pos": { "x": 976, "y": 432 }, "size": "M", "profile": "evening", "arrivesAtTick": 30 },
+    { "id": "f4", "name": "Car Plant", "pos": { "x": 176, "y": 560 }, "size": "L", "profile": "day", "arrivesAtTick": 96 },
+    { "id": "f5", "name": "Server Farm", "pos": { "x": 624, "y": 576 }, "size": "M", "profile": "allday", "arrivesAtTick": 192 },
+    { "id": "f6", "name": "Steelworks", "pos": { "x": 1184, "y": 320 }, "size": "L", "profile": "evening", "arrivesAtTick": 288 }
+  ],
+  "prebuilt": [
+    { "id": "s1", "kind": "solar", "pos": { "x": 208, "y": 416 }, "tier": 1 },
+    { "id": "w1", "kind": "wind", "pos": { "x": 1008, "y": 272 }, "tier": 1 },
+    { "id": "t1", "kind": "tower", "pos": { "x": 320, "y": 400 }, "tier": 1 },
+    { "id": "t2", "kind": "tower", "pos": { "x": 416, "y": 336 }, "tier": 1 }
+  ],
+  "weather": [
+    { "tick": 0, "cloud": "clear", "wind": "breeze" },
+    { "tick": 44, "wind": "windy" },
+    { "tick": 92, "cloud": "cloudy", "wind": "breeze" },
+    { "tick": 188, "cloud": "overcast", "wind": "calm" },
+    { "tick": 252, "cloud": "clear", "wind": "windy" },
+    { "tick": 284, "wind": "breeze" },
+    { "tick": 380, "cloud": "cloudy", "wind": "windy" }
+  ],
+  "objectives": [
+    { "id": "supply", "type": "supplyRatio", "min": 0.2, "label": "Supply at least 20% of demand" },
+    { "id": "profit", "type": "operatingProfit", "min": 20000, "label": "Earn €20,000 operating profit" },
+    { "id": "finale", "type": "blackoutHoursMax", "max": 2, "fromDay": 4, "toDay": 5, "label": "No more than 2 blackout hours on days 4–5" }
+  ]
+}

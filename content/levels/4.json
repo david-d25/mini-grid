@@ -1,0 +1,45 @@
+{
+  "id": "river-crossing",
+  "number": 4,
+  "name": "River Crossing",
+  "blurb": "Power on this bank, factories on that one, and a single sandbar between.",
+  "days": 4,
+  "startMinute": 420,
+  "startCash": 45000,
+  "seed": 404,
+  "allowed": ["tower", "solar", "wind", "gas"],
+  "maxTier": 3,
+  "terrain": [
+    { "type": "water", "points": [[500, 0], [780, 0], [800, 120], [770, 330], [510, 330], [480, 140]] },
+    { "type": "water", "points": [[510, 378], [770, 378], [790, 560], [780, 720], [500, 720], [480, 560]] },
+    { "type": "hill", "points": [[120, 160], [300, 140], [360, 220], [260, 280], [130, 260]] },
+    { "type": "field", "points": [[120, 480], [300, 470], [320, 580], [140, 590]] },
+    { "type": "forest", "points": [[860, 140], [1020, 120], [1060, 230], [940, 260], [850, 220]] },
+    { "type": "forest", "points": [[1080, 480], [1250, 460], [1256, 600], [1100, 610]] },
+    { "type": "hill", "points": [[1040, 280], [1180, 270], [1220, 360], [1100, 400], [1020, 360]] },
+    { "type": "road", "points": [[0, 420], [460, 360], [820, 356], [1280, 300]] }
+  ],
+  "factories": [
+    { "id": "f1", "name": "Data Barn", "pos": { "x": 928, "y": 384 }, "size": "M", "profile": "allday", "arrivesAtTick": 0 },
+    { "id": "f2", "name": "Steel Mill", "pos": { "x": 1136, "y": 224 }, "size": "L", "profile": "day", "arrivesAtTick": 100 }
+  ],
+  "prebuilt": [
+    { "id": "s1", "kind": "solar", "pos": { "x": 224, "y": 416 }, "tier": 1 },
+    { "id": "w1", "kind": "wind", "pos": { "x": 384, "y": 304 }, "tier": 1 },
+    { "id": "t1", "kind": "tower", "pos": { "x": 336, "y": 400 }, "tier": 1 },
+    { "id": "t2", "kind": "tower", "pos": { "x": 464, "y": 352 }, "tier": 1 }
+  ],
+  "weather": [
+    { "tick": 0, "cloud": "clear", "wind": "breeze" },
+    { "tick": 92, "cloud": "cloudy", "wind": "windy" },
+    { "tick": 188, "cloud": "clear", "wind": "calm" },
+    { "tick": 236, "wind": "breeze" },
+    { "tick": 284, "cloud": "overcast", "wind": "breeze" },
+    { "tick": 332, "cloud": "cloudy", "wind": "windy" }
+  ],
+  "objectives": [
+    { "id": "supply", "type": "supplyRatio", "min": 0.65, "label": "Supply at least 65% of demand" },
+    { "id": "profit", "type": "operatingProfit", "min": 20000, "label": "Earn €20,000 operating profit" },
+    { "id": "lines", "type": "saturatedEdgeHoursMax", "max": 48, "label": "Lines at 100% for no more than 48 hours in total" }
+  ]
+}

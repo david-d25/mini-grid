@@ -1,0 +1,74 @@
+{
+  "time": { "ticksPerDay": 96, "msPerDayAt1x": 60000 },
+  "towers": {
+    "tiers": [
+      { "mw": 3, "cost": 1000, "buildHours": 1, "reach": 160 },
+      { "mw": 6, "cost": 2000, "buildHours": 2, "reach": 220 },
+      { "mw": 9, "cost": 4000, "buildHours": 3, "reach": 300 }
+    ],
+    "mwPerWire": 3,
+    "maxAutoLinks": 3
+  },
+  "sources": {
+    "solar": {
+      "tiers": [
+        { "mw": 4, "cost": 8000, "buildHours": 6 },
+        { "mw": 6, "cost": 6000, "buildHours": 4 },
+        { "mw": 8, "cost": 9000, "buildHours": 4 }
+      ]
+    },
+    "wind": {
+      "tiers": [
+        { "mw": 3, "cost": 12000, "buildHours": 8 },
+        { "mw": 4.5, "cost": 8000, "buildHours": 5 },
+        { "mw": 6, "cost": 11000, "buildHours": 5 }
+      ]
+    },
+    "gas": {
+      "tiers": [
+        { "mw": 5, "cost": 14000, "buildHours": 10 },
+        { "mw": 8, "cost": 10000, "buildHours": 6 },
+        { "mw": 12, "cost": 14000, "buildHours": 6 }
+      ],
+      "fuelEurPerMWh": 70,
+      "co2tPerMWh": 0.4
+    },
+    "battery": {
+      "tiers": [
+        { "mw": 4, "mwh": 8, "cost": 14000, "buildHours": 6 },
+        { "mw": 6, "mwh": 12, "cost": 9000, "buildHours": 4 },
+        { "mw": 8, "mwh": 16, "cost": 12000, "buildHours": 4 }
+      ],
+      "roundTrip": 0.9
+    }
+  },
+  "factories": {
+    "peakMW": { "S": 3, "M": 6, "L": 10 },
+    "profiles": {
+      "day":     [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+      "allday":  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      "evening": [1, 1, 1, 1, 1, 1, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 1, 1, 1, 1, 1, 1, 1, 1]
+    }
+  },
+  "economy": {
+    "priceByHour": [70, 70, 70, 70, 70, 70, 90, 110, 110, 90, 90, 60, 60, 60, 60, 80, 80, 160, 160, 160, 160, 90, 90, 90],
+    "penaltyShare": 0.3,
+    "demolishRefund": 0.5,
+    "cashLowBelow": 1000
+  },
+  "weather": {
+    "cloudFactor": { "clear": 1, "cloudy": 0.5, "overcast": 0.2 },
+    "windFactor": { "calm": 0.1, "breeze": 0.5, "windy": 0.9, "strong": 1 },
+    "sunrise": 6,
+    "sunset": 20
+  },
+  "cells": {
+    "coastWind": 1.3,
+    "hillWind": 1.2,
+    "hillSolar": 1.1,
+    "nearForestWind": 0.8,
+    "coastDistance": 48,
+    "forestDistance": 32
+  },
+  "thresholds": { "poweredShare": 0.9, "saturatedLoad": 0.999 }
+}

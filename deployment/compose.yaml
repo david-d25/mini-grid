@@ -1,0 +1,20 @@
+# Mini Grid as it runs on the VDS. Nothing is built here: the image comes from GHCR, tagged with the
+# commit by CI. Reachable only through the host's TLS-terminating nginx on 127.0.0.1.
+
+name: minigrid
+
+services:
+  app:
+    image: ghcr.io/david-d25/mini-grid:${TAG:-latest}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8090}:8080"
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

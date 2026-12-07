@@ -1,0 +1,357 @@
+{
+  "id": "first-light",
+  "number": 1,
+  "name": "First Light",
+  "blurb": "One factory, one sunny valley. Learn to build a farm and run a line.",
+  "days": 2,
+  "startMinute": 420,
+  "startCash": 20000,
+  "seed": 101,
+  "allowed": [
+    "tower",
+    "solar"
+  ],
+  "maxTier": 1,
+  "terrain": [
+    {
+      "type": "water",
+      "points": [
+        [
+          1000,
+          130
+        ],
+        [
+          1120,
+          120
+        ],
+        [
+          1220,
+          160
+        ],
+        [
+          1230,
+          230
+        ],
+        [
+          1150,
+          270
+        ],
+        [
+          1040,
+          250
+        ],
+        [
+          990,
+          190
+        ]
+      ]
+    },
+    {
+      "type": "forest",
+      "points": [
+        [
+          60,
+          470
+        ],
+        [
+          180,
+          440
+        ],
+        [
+          260,
+          500
+        ],
+        [
+          230,
+          590
+        ],
+        [
+          110,
+          610
+        ],
+        [
+          50,
+          560
+        ]
+      ]
+    },
+    {
+      "type": "hill",
+      "points": [
+        [
+          420,
+          180
+        ],
+        [
+          560,
+          150
+        ],
+        [
+          650,
+          200
+        ],
+        [
+          600,
+          270
+        ],
+        [
+          470,
+          270
+        ]
+      ]
+    },
+    {
+      "type": "field",
+      "points": [
+        [
+          700,
+          480
+        ],
+        [
+          860,
+          470
+        ],
+        [
+          880,
+          580
+        ],
+        [
+          720,
+          600
+        ]
+      ]
+    },
+    {
+      "type": "road",
+      "points": [
+        [
+          0,
+          380
+        ],
+        [
+          300,
+          370
+        ],
+        [
+          600,
+          400
+        ],
+        [
+          1280,
+          420
+        ]
+      ]
+    }
+  ],
+  "factories": [
+    {
+      "id": "f1",
+      "name": "Brickworks",
+      "pos": {
+        "x": 896,
+        "y": 352
+      },
+      "size": "S",
+      "profile": "day",
+      "arrivesAtTick": 0
+    }
+  ],
+  "prebuilt": [],
+  "weather": [
+    {
+      "tick": 0,
+      "cloud": "clear",
+      "wind": "breeze"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "supply",
+      "type": "supplyRatio",
+      "min": 0.5,
+      "label": "Supply at least 50% of demand"
+    },
+    {
+      "id": "profit",
+      "type": "operatingProfit",
+      "min": 3000,
+      "label": "Earn €3,000 operating profit"
+    },
+    {
+      "id": "day2",
+      "type": "supplyRatio",
+      "min": 0.75,
+      "fromDay": 2,
+      "toDay": 2,
+      "label": "Supply at least 75% on day 2"
+    }
+  ],
+  "tutorial": [
+    {
+      "id": "hello",
+      "focus": {
+        "home": true
+      },
+      "waitFor": {
+        "click": true
+      },
+      "text": "Morning, intern. I'm your **Chief Optimisation Officer**. Quick tour, then we make money."
+    },
+    {
+      "id": "factory",
+      "focus": {
+        "world": {
+          "x": 896,
+          "y": 352
+        }
+      },
+      "waitFor": {
+        "click": true
+      },
+      "text": "This is the **Brickworks**. It needs **3 MW** in the daytime and pays for every megawatt-hour we deliver. Right now it gets nothing."
+    },
+    {
+      "id": "pick-solar",
+      "focus": {
+        "ui": "tool-solar"
+      },
+      "reveal": [
+        "toolbar"
+      ],
+      "waitFor": {
+        "tool": "solar"
+      },
+      "text": "Power comes from plants. Pick the **Solar farm**."
+    },
+    {
+      "id": "place-solar",
+      "focus": {
+        "world": {
+          "x": 672,
+          "y": 352
+        }
+      },
+      "waitFor": {
+        "command": "build",
+        "kind": "solar"
+      },
+      "text": "Put it on open ground near the factory, about **here**. Brighter ground gets more sun."
+    },
+    {
+      "id": "pick-tower",
+      "focus": {
+        "ui": "tool-tower"
+      },
+      "waitFor": {
+        "tool": "tower"
+      },
+      "text": "A farm alone powers nothing. **Towers** carry the power. Pick the **Tower**."
+    },
+    {
+      "id": "place-tower",
+      "focus": {
+        "world": {
+          "x": 784,
+          "y": 352
+        }
+      },
+      "waitFor": {
+        "connected": true
+      },
+      "text": "Place it **between** the farm and the factory. The circle is its reach, the lines show what it will connect."
+    },
+    {
+      "id": "start-clock",
+      "focus": {
+        "ui": "speed-2"
+      },
+      "reveal": [
+        "clock",
+        "speed"
+      ],
+      "waitFor": {
+        "speedAtLeast": 2
+      },
+      "text": "Building takes a few game hours. Start the clock: press **2×**."
+    },
+    {
+      "id": "wait-power",
+      "focus": {
+        "world": {
+          "x": 896,
+          "y": 352
+        }
+      },
+      "speed": 2,
+      "waitFor": {
+        "event": "factoryPowered"
+      },
+      "text": "Construction in progress. When the farm is finished, power flows to the **Brickworks**."
+    },
+    {
+      "id": "cash",
+      "focus": {
+        "ui": "hud-cash"
+      },
+      "reveal": [
+        "cash"
+      ],
+      "waitFor": {
+        "click": true
+      },
+      "text": "**Well done!** The Brickworks now pays us every hour its lights are on. That's our **cash**."
+    },
+    {
+      "id": "balance",
+      "focus": {
+        "ui": "hud-balance"
+      },
+      "reveal": [
+        "balance"
+      ],
+      "waitFor": {
+        "click": true
+      },
+      "text": "Power **delivered** versus **needed**. Red means a shortage, and shortages cost us **penalties**."
+    },
+    {
+      "id": "forecast",
+      "focus": {
+        "ui": "forecast"
+      },
+      "reveal": [
+        "forecast"
+      ],
+      "waitFor": {
+        "click": true
+      },
+      "text": "The next two days. Dark stripes are **night**: solar farms make nothing then, so the Brickworks goes dark."
+    },
+    {
+      "id": "objectives",
+      "focus": {
+        "ui": "objectives"
+      },
+      "reveal": [
+        "objectives"
+      ],
+      "waitFor": {
+        "click": true
+      },
+      "text": "Three goals, one **star** each. One star opens the next level."
+    },
+    {
+      "id": "done",
+      "focus": {
+        "home": true
+      },
+      "reveal": [
+        "menu"
+      ],
+      "waitFor": {
+        "click": true
+      },
+      "text": "That's the job. Save up for a **second farm**. If anything is unclear, click me and **ask**."
+    }
+  ]
+}
